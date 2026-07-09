@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A股趋势判断台</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="control-panel" aria-label="参数">
+          <div class="brand">
+            <span class="brand-mark"></span>
+            <div>
+              <h1>A股趋势判断台</h1>
+              <p>个股输入，ETF 与指数自动匹配</p>
+            </div>
+          </div>
+
+          <form id="analyzeForm" class="form">
+            <label>
+              <span>个股代码</span>
+              <input id="symbol" inputmode="numeric" maxlength="6" value="600519" required>
+            </label>
+
+            <div class="switch-row">
+              <span>演示数据</span>
+              <label class="switch" title="外部数据源不可用时可打开">
+                <input id="demo" type="checkbox">
+                <span></span>
+              </label>
+            </div>
+
+            <button class="primary-button" type="submit">开始判断</button>
+          </form>
+
+          <div class="auto-grid">
+            <div>
+              <span>自动行业ETF</span>
+              <strong id="autoEtf">--</strong>
+              <small id="autoEtfReason">等待匹配</small>
+            </div>
+            <div>
+              <span>自动指数</span>
+              <strong id="autoIndex">--</strong>
+              <small id="autoIndexReason">等待匹配</small>
+            </div>
+          </div>
+
+          <div class="source-box">
+            <span class="source-label">API</span>
+            <code>/api/analyze?symbol=600519</code>
+          </div>
+        </aside>
+
+        <section class="dashboard" aria-live="polite">
+          <div class="topbar">
+            <div>
+              <p class="eyebrow">实时信号</p>
+              <h2 id="decisionLabel">等待判断</h2>
+            </div>
+            <div id="scoreGauge" class="score-gauge neutral">
+              <span id="scoreValue">--</span>
+              <small>综合分</small>
+            </div>
+          </div>
+
+          <div id="warningList" class="warnings" hidden></div>
+
+          <div class="quote-grid">
+            <article>
+              <span>个股</span>
+              <strong id="stockPrice">--</strong>
+              <small id="stockName">--</small>
+            </article>
+            <article>
+              <span>行业ETF</span>
+              <strong id="etfPrice">--</strong>
+              <small id="etfName">--</small>
+            </article>
+            <article>
+              <span>指数</span>
+              <strong id="indexPrice">--</strong>
+              <small id="indexName">--</small>
+            </article>
+          </div>
+
+          <div class="chart-band">
+            <canvas id="trendChart" width="980" height="320"></canvas>
+          </div>
+
+          <div id="ruleGrid" class="rule-grid"></div>
+
+          <section class="metrics">
+            <h3>核心指标</h3>
+            <div id="metricGrid" class="metric-grid"></div>
+          </section>
+
+          <section class="recommendations">
+            <div class="section-head">
+              <h3>推荐个股与ETF</h3>
+              <button id="refreshRecommendations" class="ghost-button" type="button">刷新</button>
+            </div>
+            <div id="recommendationGrid" class="recommendation-grid"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
